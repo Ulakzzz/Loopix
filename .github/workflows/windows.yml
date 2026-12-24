@@ -37,3 +37,27 @@ jobs:
           name: Loopix
           path: dist/Loopix.exe
           if-no-files-found: error
+
+  publicar:
+    needs: exe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Loopix
+      - name: Publica o executável da versão atual
+        run: |
+          tag="v$(sed -n 's/^__version__ = "\(.*\)"/\1/p' loopix/__init__.py)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" Loopix.exe --clobber
+          else
+            gh release create "$tag" Loopix.exe --target "$GITHUB_SHA" --title "Loopix $tag" \
+              --notes "Baixe o Loopix.exe e abra. Não precisa instalar Python."
+          fi

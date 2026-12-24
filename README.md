@@ -4,9 +4,7 @@ Grava mouse e teclado (com tempo e movimento), deixa editar cada ação e repete
 
 ## Abrir no Windows
 
-Baixe o `Loopix.exe` pronto, sem instalar nada: na aba
-[Actions](https://github.com/Ulakzzz/Loopix/actions/workflows/windows.yml), abra a execução mais
-recente com sucesso e baixe **Loopix** em *Artifacts* (é preciso estar conectado ao GitHub).
+**[Baixar Loopix.exe](https://github.com/Ulakzzz/Loopix/releases/latest/download/Loopix.exe)** e abrir. Não precisa instalar nada.
 
 Para rodar pelo código: instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo e
 dê dois cliques em `iniciar.bat`. O `gerar_exe.bat` cria o executável no seu computador.
