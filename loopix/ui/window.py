@@ -20,7 +20,7 @@ from .dialogs import ActionDialog, HotkeyDialog, ms_box
 from .model import DELAY, COMMENT, NUM, ActionModel, ActionTable
 from .overlay import Overlay
 
-FILTER = "Macros do MacroLoop (*.macro)"
+FILTER = "Macros do Loopix (*.macro)"
 DEFAULT_HOTKEYS = {"record": "f9", "play": "f10", "stop": "f8"}
 
 

@@ -3,9 +3,9 @@ import sys
 from PySide6.QtCore import QLocale
 from PySide6.QtWidgets import QApplication
 
-from macroloop import APP_NAME
-from macroloop.ui import theme
-from macroloop.ui.window import MainWindow
+from loopix import APP_NAME
+from loopix.ui import theme
+from loopix.ui.window import MainWindow
 
 
 def main():

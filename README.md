@@ -1,4 +1,4 @@
-# MacroLoop
+# Loopix
 
 Grava mouse e teclado (com tempo e movimento), deixa editar cada ação e repete em loop.
 
@@ -29,7 +29,7 @@ Os atalhos funcionam com qualquer janela em foco, não entram na gravação e po
 
 ## Limitações
 
-- Programas abertos como administrador só recebem a macro se o MacroLoop também estiver como administrador.
+- Programas abertos como administrador só recebem a macro se o Loopix também estiver como administrador.
 - As posições são pixels da tela: mudar resolução, escala ou lugar da janela desloca os cliques.
 - Senhas digitadas durante a gravação ficam legíveis no arquivo `.macro`.
 - Alguns jogos ignoram ou proíbem entrada simulada.
@@ -38,10 +38,10 @@ Os atalhos funcionam com qualquer janela em foco, não entram na gravação e po
 
 | Arquivo | Papel |
 |---|---|
-| `macroloop/actions.py` | Tipos de ação. Um tipo novo registrado aqui já aparece no menu, no formulário e no arquivo |
-| `macroloop/recorder.py` | Eventos brutos → ações |
-| `macroloop/player.py` | Reprodução, loops, pausa e parada |
-| `macroloop/backend.py` | Captura e envio pelo sistema |
-| `macroloop/ui/` | Interface |
+| `loopix/actions.py` | Tipos de ação. Um tipo novo registrado aqui já aparece no menu, no formulário e no arquivo |
+| `loopix/recorder.py` | Eventos brutos → ações |
+| `loopix/player.py` | Reprodução, loops, pausa e parada |
+| `loopix/backend.py` | Captura e envio pelo sistema |
+| `loopix/ui/` | Interface |
 
 Testes: `python -m pytest tests`

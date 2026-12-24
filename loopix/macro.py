@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass, field
 from .actions import Action
 
 VERSION = 1
+FORMATS = ("loopix", "macroloop")   # "macroloop": nome antigo do programa
 
 
 @dataclass
@@ -33,7 +34,7 @@ class Macro:
     playback: Playback = field(default_factory=Playback)
 
     def save(self, path):
-        data = {"format": "macroloop", "version": VERSION,
+        data = {"format": "loopix", "version": VERSION,
                 "playback": asdict(self.playback),
                 "actions": [a.to_dict() for a in self.actions]}
         # Grava ao lado e troca: uma queda no meio não estraga o arquivo antigo.
@@ -46,9 +47,9 @@ class Macro:
     def load(cls, path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        if not isinstance(data, dict) or data.get("format") != "macroloop":
-            raise ValueError("Este arquivo não é uma macro do MacroLoop.")
+        if not isinstance(data, dict) or data.get("format") not in FORMATS:
+            raise ValueError("Este arquivo não é uma macro do Loopix.")
         if data.get("version", 0) > VERSION:
-            raise ValueError("Macro criada em uma versão mais nova do MacroLoop.")
+            raise ValueError("Macro criada em uma versão mais nova do Loopix.")
         return cls([Action.from_dict(a) for a in data.get("actions", [])],
                    Playback.from_dict(data.get("playback", {})))

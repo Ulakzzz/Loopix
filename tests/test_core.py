@@ -2,11 +2,11 @@ import time
 
 import pytest
 
-from macroloop import keys
-from macroloop.actions import Action, BlockError, make, match_blocks
-from macroloop.macro import Macro, Playback
-from macroloop.player import Player
-from macroloop.recorder import Recorder, build_actions, trim_last_click
+from loopix import keys
+from loopix.actions import Action, BlockError, make, match_blocks
+from loopix.macro import Macro, Playback
+from loopix.player import Player
+from loopix.recorder import Recorder, build_actions, trim_last_click
 
 
 class Fake:
@@ -217,8 +217,14 @@ def test_file_roundtrip(tmp_path):
     assert Macro.load(path) == m
 
 
+def test_opens_files_from_old_name(tmp_path):
+    path = tmp_path / "a.macro"
+    path.write_text('{"format":"macroloop","version":1,"actions":[{"type":"wait"}]}')
+    assert Macro.load(path).actions == [make("wait")]
+
+
 def test_bad_files(tmp_path):
-    for text in ("{}", "[]", "lixo", '{"format":"macroloop","actions":[{"type":"nada"}]}'):
+    for text in ("{}", "[]", "lixo", '{"format":"loopix","actions":[{"type":"nada"}]}'):
         path = tmp_path / "x.macro"
         path.write_text(text)
         with pytest.raises(ValueError):

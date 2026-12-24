@@ -1,5 +1,5 @@
 @echo off
-rem Abre o MacroLoop. Na primeira vez, instala o que falta em uma pasta propria (.venv).
+rem Abre o Loopix. Na primeira vez, instala o que falta em uma pasta propria (.venv).
 cd /d "%~dp0"
 if exist ".venv\pronto.txt" goto abrir
 where py >nul 2>nul
@@ -8,7 +8,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Preparando o MacroLoop pela primeira vez...
+echo Preparando o Loopix pela primeira vez...
 py -3 -m venv .venv || goto erro
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto erro
 echo ok> ".venv\pronto.txt"
